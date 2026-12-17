@@ -57,6 +57,7 @@ import {
   mongodb,
   microsoft,
   ibm,
+  pinpoint,
 } from "../assets";
 
 export const navLinks = [
@@ -261,6 +262,19 @@ const designTools = [
 ];
 
 const experiences = [
+  {
+    title: "Tech Lead | Software Developer",
+    company_name: "Pinpoint Tech · Pinpoint Energy",
+    icon: pinpoint,
+    iconBg: "#2ee6a6",
+    date: "Fev. 2026 - Presente",
+    email: "mariofernandes@pinpoint.co.ao",
+    phone: "+244 953277055",
+    points: [
+      "Desenvolvedor mobile e Tech Lead na Pinpoint Energy",
+      "Liderança técnica e desenvolvimento de aplicações mobile",
+    ],
+  },
   {
     title: " Desenvolvedor de Software",
     company_name: "Hakyoff",

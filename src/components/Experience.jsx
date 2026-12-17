@@ -49,6 +49,26 @@ const ExperienceDetails = React.memo(({ experience }) => {
       <h3 className="text-white text-[24px] font-bold mb-4">{experience.title}</h3>
       <p className="text-secondary text-[16px] mb-4">{experience.company_name}</p>
       <p className="text-white-100 text-[14px] mb-4">{experience.date}</p>
+      {(experience.email || experience.phone) && (
+        <div className="mb-4 flex flex-wrap gap-x-6 gap-y-1 text-[14px]">
+          {experience.email && (
+            <a
+              href={`mailto:${experience.email}`}
+              className="text-[#915eff] transition-colors hover:text-white"
+            >
+              {experience.email}
+            </a>
+          )}
+          {experience.phone && (
+            <a
+              href={`tel:${experience.phone.replace(/\s+/g, "")}`}
+              className="text-[#915eff] transition-colors hover:text-white"
+            >
+              {experience.phone}
+            </a>
+          )}
+        </div>
+      )}
       <ul className="list-disc ml-5 space-y-2">
         {experience.points.map((point, index) => (
           <li

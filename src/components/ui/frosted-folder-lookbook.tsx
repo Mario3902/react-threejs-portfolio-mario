@@ -248,6 +248,10 @@ const CSS =
   ".ffl-photo{position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-radius:4px;background:radial-gradient(120% 120% at 50% 0%,#1a1d3a,#070b1a)}" +
   ".ffl-photo-bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;display:block;filter:blur(20px) saturate(1.35) brightness(.45);opacity:.9;transform:scale(1.08);pointer-events:none}" +
   ".ffl-photo-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7% 6%;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}" +
+  ".ffl-photo-cta{position:absolute;right:7%;top:7%;z-index:2;display:flex;align-items:center;justify-content:center;width:2.3em;height:2.3em;border-radius:50%;background:color-mix(in srgb,var(--ffl-tint) 88%,#050816);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.75);font-size:var(--ffl-c);pointer-events:none;animation:ffl-nudge 2.2s ease-in-out infinite;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s}" +
+  ".ffl-photo-cta svg{width:1.15em;height:1.15em;display:block}" +
+  ".ffl-open .ffl-sheet:hover .ffl-in .ffl-photo-cta{background:#fff;color:#050816;transform:translate(2px,-2px) scale(1.1);box-shadow:0 0 0 1px #fff,0 0 22px var(--ffl-tint);animation:none}" +
+  "@keyframes ffl-nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}" +
   ".ffl-cap{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:3px;align-items:baseline;padding-top:var(--ffl-m);color:#10242b;font-size:var(--ffl-c);line-height:1.25}" +
   ".ffl-name{min-width:0;font-weight:600;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
   ".ffl-code{font-size:.78em;letter-spacing:.16em;text-transform:uppercase;color:#5d7077;white-space:nowrap}" +
@@ -273,7 +277,7 @@ const CSS =
   ".ffl-hint:hover{color:#f1fbfc}" +
   ".ffl-hint:focus-visible{outline:1px solid color-mix(in srgb,var(--ffl-tint) 80%,#fff);outline-offset:2px}" +
   ".ffl-hint i{display:block;width:5px;height:5px;border-radius:50%;background:var(--ffl-tint);box-shadow:0 0 10px var(--ffl-tint)}" +
-  "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint{transition:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
+  "@media (prefers-reduced-motion:reduce){.ffl-in,.ffl-hint,.ffl-photo-cta{transition:none;animation:none}.ffl-open .ffl-sheet:hover .ffl-in{transform:none}}"
 
 const STYLE = CSS.replace("NOISE_URL", NOISE)
 
@@ -536,6 +540,12 @@ export function FrostedFolderLookbook({
                 <div className="ffl-photo">
                   <img className="ffl-photo-bg" src={sh.image} alt="" aria-hidden="true" draggable={false} />
                   <img className="ffl-photo-shot" src={sh.image} alt={sh.alt || sh.title} width={502} height={759} decoding="async" draggable={false} />
+                  <span className="ffl-photo-cta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M9 7h8v8" />
+                    </svg>
+                  </span>
                 </div>
                 <div className="ffl-cap">
                   <span className="ffl-name">{sh.title}</span>

@@ -58,6 +58,7 @@ import whmis from "./company/whmis.png"
 import aws from "./tech/aws.png";
 import microsoft from "./company/microsoft.png";
 import ibm from "./company/HACK.png";
+import pinpoint from "./company/pinpoint.png";
 
 import axelotlanding from "./onewa12.png"
 import netdashlanding from "./fubex.png"
@@ -146,5 +147,6 @@ export {
   azure,
   staples,
   microsoft,
-  ibm
+  ibm,
+  pinpoint
 };

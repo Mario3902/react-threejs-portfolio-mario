@@ -30,6 +30,11 @@ const AboutEasterEgg = () => {
 
   const percent = Math.round(progress * 100)
 
+  const reveal = useCallback(() => {
+    setProgress(1)
+    setRevealed(true)
+  }, [])
+
   return (
     <div id="beyond-code" className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <AnimatePresence mode="wait" initial={false}>
@@ -43,9 +48,19 @@ const AboutEasterEgg = () => {
             className="relative overflow-hidden rounded-3xl border border-white/10 bg-black shadow-card"
           >
             <div
+              role="button"
+              tabIndex={0}
+              onClick={reveal}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault()
+                  reveal()
+                }
+              }}
               onPointerEnter={addProgress}
               onPointerMove={addProgress}
-              aria-label="Agente de partículas. Move o cursor sobre ele para desbloquear os bastidores."
+              aria-label="Agente de partículas. Move o cursor sobre ele ou clica para descobrir os bastidores."
+              className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#915eff]"
             >
               <ParticleAgent state="idle" className="h-[360px] w-full sm:h-[460px]" />
             </div>
@@ -59,7 +74,7 @@ const AboutEasterEgg = () => {
                 Bastidores bloqueados
               </p>
               <p className="max-w-xs text-sm text-white/85">
-                Move o cursor sobre o agente para desbloquear os bastidores.
+                Move o cursor sobre o agente ou clica para saber mais.
               </p>
 
               <div
@@ -78,6 +93,16 @@ const AboutEasterEgg = () => {
               <p className="text-[10px] font-medium tabular-nums uppercase tracking-[0.25em] text-white/50">
                 {percent}%
               </p>
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  reveal()
+                }}
+                className="pointer-events-auto mt-1 rounded-full bg-gradient-to-r from-[#915eff] to-[#00bfff] px-5 py-2 text-xs font-semibold tracking-wide text-white shadow-[0_8px_24px_-8px_rgba(145,94,255,0.9)] transition-transform duration-200 hover:scale-105 active:scale-95"
+              >
+                Clica para saber mais
+              </button>
             </motion.div>
           </motion.div>
         ) : (
