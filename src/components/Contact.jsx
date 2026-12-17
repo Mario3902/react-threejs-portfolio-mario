@@ -2,23 +2,20 @@
 
 import { useRef, useState, useCallback, useEffect } from "react"
 import { motion } from "framer-motion"
-import emailjs from "@emailjs/browser"
 import { Toaster, toast } from "react-hot-toast"
 import Confetti from "react-confetti"
-import ReCAPTCHA from "react-google-recaptcha"
+import { CheckCircle2, Loader2, Mail, MessageCircle, MessageSquare, Phone, Send, User } from "lucide-react"
 
 import { styles } from "../styles"
 import { EarthCanvas } from "./canvas"
 import { SectionWrapper } from "../hoc"
 import { slideIn } from "../utils/motion"
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faUser, faEnvelope, faComment, faPaperPlane, faSpinner, faPhone } from "@fortawesome/free-solid-svg-icons"
+const WHATSAPP_NUMBER = "244953277055"
+const PHONE_DISPLAY = "+244 953 277 055"
 
 const Contact = () => {
   const formRef = useRef()
-  const captchaRef = useRef()
-  const [captchaToken, setCaptchaToken] = useState(null)
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -26,7 +23,7 @@ const Contact = () => {
   })
 
   const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [sent, setSent] = useState(false)
   const [showConfetti, setShowConfetti] = useState(false)
   const [windowDimension, setWindowDimension] = useState({
     width: window.innerWidth,
@@ -67,7 +64,7 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    if (!form.name || !form.email || !form.message) {
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       toast.error("Preencha todos os campos antes de enviar. ⚠️", {
         duration: 3000,
         position: "bottom-right",
@@ -75,56 +72,33 @@ const Contact = () => {
       return
     }
 
-    if (!captchaToken) {
-      toast("Espere aí! Precisamos ter certeza de que você não é um robô de spam, marque a caixa de seleção do CAPTCHA! 🧠🤖", {
-        icon: "🛡️",
-        duration: 3500,
-        position: "bottom-right",
-      })
-      return
-    }
-
     setLoading(true)
 
-    emailjs
-      .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "Sunny Patel",
-          from_email: form.email,
-          to_email: "sunnypatel124555@gmail.com",
-          message: form.message,
-        },
-        import.meta.env.VITE_EMAIL_JS_ACCESS_TOKEN,
-      )
-      .then(
-        () => {
-          setLoading(false)
-          setSuccess(true)
-          setForm({ name: "", email: "", message: "" })
-          toast.success("Mensagem envada", {
-            duration: 3000,
-            position: "bottom-right",
-          })
-          setShowConfetti(true)
-          setCaptchaToken(null)
-          captchaRef.current.reset()
-          setTimeout(() => {
-            setSuccess(false)
-            setShowConfetti(false)
-          }, 5000)
-        },
-        (error) => {
-          setLoading(false)
-          console.error(error)
-          toast.error("Something went wrong. Please try again.", {
-            duration: 3000,
-            position: "bottom-right",
-          })
-        },
-      )
+    const text = [
+      "Olá Mário! 👋",
+      "",
+      `Nome: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      "",
+      form.message.trim(),
+    ].join("\n")
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+    window.open(url, "_blank", "noopener,noreferrer")
+
+    setLoading(false)
+    setSent(true)
+    setShowConfetti(true)
+    toast.success("Mensagem pronta! Confirme o envio no WhatsApp. ✅", {
+      duration: 3500,
+      position: "bottom-right",
+    })
+    setForm({ name: "", email: "", message: "" })
+
+    setTimeout(() => {
+      setSent(false)
+      setShowConfetti(false)
+    }, 5000)
   }
 
   const handleConfettiComplete = useCallback(() => {
@@ -143,28 +117,65 @@ const Contact = () => {
           onConfettiComplete={handleConfettiComplete}
         />
       )}
+
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] bg-tertiary/80 backdrop-blur-xl p-8 rounded-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]"
+        className="flex-[0.85] bg-tertiary/80 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.4)]"
       >
-        <div className="flex justify-between items-center mb-4">
-          <p className={styles.sectionSubText}>Get in touch</p>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm sm:text-[16px] text-secondary uppercase tracking-wider text-left">Contacto</p>
+          <h3 className="text-white font-black text-[32px] sm:text-[42px] leading-tight">
+            Vamos conversar.
+          </h3>
+          <p className="text-secondary text-sm sm:text-base max-w-md">
+            Envie a sua mensagem diretamente para o meu WhatsApp. Respondo o mais rápido possível.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <a
-            href="tel:+244957277055"
-            className="text-purple-400 hover:text-purple-300 transition-all duration-300 flex items-center gap-2 hover:gap-3 group"
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 transition-all duration-300 hover:border-emerald-400/50 hover:bg-emerald-400/15"
           >
-            <FontAwesomeIcon icon={faPhone} className="group-hover:rotate-12 transition-transform duration-300" />
-            <span className="font-medium">+244 957277055</span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+              <MessageCircle className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xs uppercase tracking-wider text-emerald-300/80">
+                WhatsApp
+              </span>
+              <span className="block truncate text-sm font-semibold text-white">
+                Resposta rápida
+              </span>
+            </span>
+          </a>
+
+          <a
+            href={`tel:+${WHATSAPP_NUMBER}`}
+            className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-black-100/50 px-4 py-3 transition-all duration-300 hover:border-[#915eff]/40 hover:bg-black-100/70"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#915eff]/15 text-[#cbb8ff]">
+              <Phone className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xs uppercase tracking-wider text-secondary">
+                Telefone
+              </span>
+              <span className="block truncate text-sm font-semibold text-white">
+                {PHONE_DISPLAY}
+              </span>
+            </span>
           </a>
         </div>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="mt-12 flex flex-col gap-8">
-          <div className="flex flex-col sm:flex-row gap-8">
+        <form ref={formRef} onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row gap-6">
             <div className="flex-1">
               <label className="flex flex-col">
-                <span className="text-white font-medium mb-4 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faUser} className="text-purple-400" />
+                <span className="text-white font-medium mb-3 flex items-center gap-2 text-sm">
+                  <User className="h-4 w-4 text-[#cbb8ff]" />
                   Nome
                 </span>
                 <input
@@ -172,15 +183,15 @@ const Contact = () => {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="Your name"
-                  className="bg-black-100/50 backdrop-blur-sm py-4 px-6 placeholder:text-secondary text-white rounded-xl outline-none border-2 border-white/20 font-medium transition-all duration-300 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 focus:bg-black-100/70 hover:border-white/30"
+                  placeholder="O seu nome"
+                  className="bg-black-100/50 backdrop-blur-sm py-3.5 px-5 placeholder:text-secondary/70 text-white rounded-xl outline-none border border-white/15 font-medium transition-all duration-300 focus:ring-2 focus:ring-[#915eff]/50 focus:border-[#915eff] focus:bg-black-100/70 hover:border-white/25"
                 />
               </label>
             </div>
             <div className="flex-1">
               <label className="flex flex-col">
-                <span className="text-white font-medium mb-4 flex items-center gap-2">
-                  <FontAwesomeIcon icon={faEnvelope} className="text-purple-400" />
+                <span className="text-white font-medium mb-3 flex items-center gap-2 text-sm">
+                  <Mail className="h-4 w-4 text-[#cbb8ff]" />
                   Email
                 </span>
                 <input
@@ -188,65 +199,52 @@ const Contact = () => {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
-                  placeholder="Your email"
-                  className="bg-black-100/50 backdrop-blur-sm py-4 px-6 placeholder:text-secondary text-white rounded-xl outline-none border-2 border-white/20 font-medium transition-all duration-300 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 focus:bg-black-100/70 hover:border-white/30"
+                  placeholder="O seu email"
+                  className="bg-black-100/50 backdrop-blur-sm py-3.5 px-5 placeholder:text-secondary/70 text-white rounded-xl outline-none border border-white/15 font-medium transition-all duration-300 focus:ring-2 focus:ring-[#915eff]/50 focus:border-[#915eff] focus:bg-black-100/70 hover:border-white/25"
                 />
               </label>
             </div>
           </div>
+
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4 flex items-center gap-2">
-              <FontAwesomeIcon icon={faComment} className="text-purple-400" />
-              Message
+            <span className="text-white font-medium mb-3 flex items-center gap-2 text-sm">
+              <MessageSquare className="h-4 w-4 text-[#cbb8ff]" />
+              Mensagem
             </span>
             <textarea
-              rows={7}
+              rows={6}
               name="message"
               value={form.message}
               onChange={handleChange}
-              placeholder="Olá Mário, adorei o site! Gostaria de conversar sobre algumas oportunidades que podem te interessar! 🎉"
-              className="bg-black-100/50 backdrop-blur-sm py-4 px-6 placeholder:text-secondary text-white rounded-xl outline-none border-2 border-white/20 font-medium transition-all duration-300 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 focus:bg-black-100/70 hover:border-white/30 resize-none"
+              placeholder="Olá Mário, gostaria de conversar sobre uma oportunidade..."
+              className="bg-black-100/50 backdrop-blur-sm py-3.5 px-5 placeholder:text-secondary/70 text-white rounded-xl outline-none border border-white/15 font-medium transition-all duration-300 focus:ring-2 focus:ring-[#915eff]/50 focus:border-[#915eff] focus:bg-black-100/70 hover:border-white/25 resize-none"
             />
           </label>
 
-          <div className="flex justify-center">
-            <div className="rounded-lg overflow-hidden shadow-lg">
-              <ReCAPTCHA
-                sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
-                onChange={(token) => setCaptchaToken(token)}
-                theme="dark"
-                ref={captchaRef}
-              />
-            </div>
-          </div>
-          <span className="text-xs text-gray-400 text-center -mt-4">Protected by reCAPTCHA Enterprise. ⚔️</span>
-
           <button
             type="submit"
-            className="relative bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 overflow-hidden group"
+            className="relative bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.55)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 overflow-hidden group"
             disabled={loading}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
             {loading ? (
-              <FontAwesomeIcon icon={faSpinner} spin className="text-xl" />
-            ) : success ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : sent ? (
               <>
-                <span>Mensagem Enviada</span>
-                <FontAwesomeIcon
-                  icon={faPaperPlane}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
-                />
+                <CheckCircle2 className="h-5 w-5" />
+                <span>WhatsApp aberto</span>
               </>
             ) : (
               <>
-                <span>Enviar Mensagem</span>
-                <FontAwesomeIcon
-                  icon={faPaperPlane}
-                  className="group-hover:translate-x-1 transition-transform duration-300"
-                />
+                <span>Enviar via WhatsApp</span>
+                <Send className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </>
             )}
           </button>
+
+          <p className="text-[11px] sm:text-xs text-secondary/80 text-center -mt-1">
+            A mensagem abre no WhatsApp para confirmação antes do envio.
+          </p>
         </form>
       </motion.div>
 

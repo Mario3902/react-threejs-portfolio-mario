@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx}"],
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
   mode: "jit",
   theme: {
     extend: {
@@ -11,6 +11,14 @@ module.exports = {
         "black-100": "#100d25",
         "black-200": "#090325",
         "white-100": "#f3f3f3",
+        background: "#050816",
+        foreground: "#f3f5fb",
+        card: "#100d25",
+        "card-foreground": "#f3f5fb",
+        muted: "#151030",
+        "muted-foreground": "#aaa6c3",
+        "secondary-foreground": "#050816",
+        ring: "#915eff",
       },
       boxShadow: {
         card: "0px 35px 120px -15px #211e35",

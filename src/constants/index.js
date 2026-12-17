@@ -52,6 +52,7 @@ import {
   // financialflowimage,
   // enterpriseapitester,
   atsscreenerlanding,
+  vampazar,
   github,
   mongodb,
   microsoft,
@@ -61,31 +62,31 @@ import {
 export const navLinks = [
   {
     id: "about",
-    title: "About",
+    title: "Sobre",
   },
   {
     id: "education",
-    title: "Education",
+    title: "Formação",
   },
   {
     id: "work",
-    title: "Work",
+    title: "Experiência",
   },
   {
     id: "extracurricular",
-    title: "Certifications",
+    title: "Certificações",
   },
   {
     id: "skills",
-    title: "Skills",
+    title: "Competências",
   },
   {
     id: "projects",
-    title: "Projects",
+    title: "Projetos",
   },
   {
     id: "contact",
-    title: "Contact",
+    title: "Contacto",
   },
 ];
 
@@ -110,11 +111,11 @@ const services = [
 
 const education = [
   {
-    title: "Técnico de Informática e Sistemas Multimédia",
+    title: "Técnico Médio de Informática e Sistemas Multimédia",
     company_name: "Itel",
     icon: otu,
     iconBg: "#fff",
-    date: "2022 - Present",
+    date: "2022 — Concluído",
     points: [
       "Programação ",
       "Designer ",
@@ -458,6 +459,31 @@ const projects = [
     image: netdashlanding,
     source_code_link: "https://github.com/Mario3902",
     live_project_link: "https://bolsadeestudosemanuelxirimbimbi.com/",
+  },
+  {
+    name: "Vambazar 🚗",
+    description:
+      "A Vambazar é uma app de mobilidade que liga passageiros e motoristas com viagens rápidas, seguras e confortáveis. Inclui a categoria Vambazar Premium, com o conforto e a sofisticação do BAIC X35 2026.",
+    tags: [
+      {
+        name: "Mobilidade",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "App Mobile",
+        color: "green-text-gradient",
+      },
+      {
+        name: "Vambazar Premium",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "Angola",
+        color: "blue-text-gradient",
+      },
+    ],
+    image: vampazar,
+    source_code_link: "https://github.com/Mario3902",
   },
 
   // {

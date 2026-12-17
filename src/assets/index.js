@@ -69,6 +69,7 @@ import knifethrowimage from "./knifethrow_demonstration.jpg"
 // import wordsearch from "./wordsearchoutput.jpg"  // unused - commented out in constants
 // import financialflowimage from "./FinancialFlowDemonstration.png"
 import atsscreenerlanding from "./hackoo.png"
+import vampazar from "./vampazar.jpeg"
 // import enterpriseapitester from "./enterpriseapiui.png"
 
 // Use the stable route; dev/prod redirect to /resume/<basename>
@@ -135,6 +136,7 @@ export {
   connectwisecert,
   // financialflowimage,
   atsscreenerlanding,
+  vampazar,
   // enterpriseapitester,
   profilepic,
   docker,

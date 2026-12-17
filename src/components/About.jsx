@@ -6,35 +6,54 @@ import { motion, useAnimation, useInView } from "framer-motion"
 import { styles } from "../styles"
 import { SectionWrapper } from "../hoc"
 import { fadeIn } from "../utils/motion"
-import { resume, profilepic } from "../assets"
+import { profilepic } from "../assets"
 
-const ServiceCard = ({ index, title, icon }) => (
-  <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)} className="w-full xs:w-[250px]">
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-    >
-      <div className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col relative overflow-hidden">
-        <motion.img
-          src={icon}
-          alt="web-development"
-          className="w-16 h-16 object-contain"
-          whileHover={{ rotate: 360 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-        />
+const HIGHLIGHTS = [
+  {
+    icon: "👨‍💻",
+    title: "Engenharia de Software",
+    text: "Mais de 3 anos de experiência em desenvolvimento de software e tecnologias de nuvem.",
+  },
+  {
+    icon: "🎓",
+    title: "Formação técnica",
+    text: "Técnico Médio concluído no Instituto de Telecomunicações (Itel).",
+  },
+  {
+    icon: "🛠",
+    title: "Software confiável",
+    text: "Construção de software confiável e escalável que faz a diferença.",
+  },
+  {
+    icon: "🔧",
+    title: "Automação",
+    text: "Automatizo fluxos, otimizo sistemas e transformo desafios complexos em resultados reais.",
+  },
+]
 
-        <h3 className="text-white text-[20px] font-bold text-center">{title}</h3>
+const STATS = [
+  { value: "3+", label: "Anos de experiência" },
+  { value: "10+", label: "Projetos entregues" },
+  { value: "20+", label: "Tecnologias" },
+]
 
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-0"
-          whileHover={{ opacity: 0.2 }}
-          transition={{ duration: 0.3 }}
-        />
-      </div>
-    </motion.div>
-  </motion.div>
-)
+const SOCIALS = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/mario_fernandes07?igsh=MWplMTI0anczcHRveQ==",
+    gradient: "from-blue-500 to-purple-500",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    gradient: "from-blue-400 to-blue-600",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/Mario3902",
+    gradient: "from-gray-600 to-gray-800",
+  },
+]
 
 const About = () => {
   const sectionRef = useRef(null)
@@ -71,88 +90,126 @@ const About = () => {
         <h2 className={styles.sectionHeadText}>Visão Geral.</h2>
       </motion.div>
 
-      <div className="mt-10 flex flex-col md:flex-row items-center md:items-start gap-10">
+      <div className="mt-12 flex flex-col lg:flex-row items-center lg:items-stretch gap-8 lg:gap-10">
         <motion.div
-          variants={fadeIn("right", "spring", 0.5, 0.75)}
-          className="w-full md:w-1/3 flex flex-col items-center"
+          variants={fadeIn("right", "spring", 0.4, 0.75)}
+          className="w-full lg:w-[360px] shrink-0 flex flex-col items-center"
         >
-          <div className="relative w-64 h-64 rounded-full overflow-hidden shadow-[0_0_22.5px_7.5px_rgba(128,0,1028,1.0)]">
-            <div className="w-full h-full overflow-hidden">
-              <img
-                src={profilepic || "/placeholder.svg"}
-                alt="Sunny Patel"
-                className="w-full h-full object-cover"
-                style={{
-                  objectFit: "cover",
-                  objectPosition: "50% 50%",
-                }}
-              />
+          <div className="relative w-full max-w-[340px]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 rounded-[38px] bg-[#915eff]/25 blur-3xl"
+            />
+            <div className="relative rounded-[32px] border border-white/10 bg-tertiary p-2 shadow-card">
+              <div className="relative overflow-hidden rounded-[24px] bg-[#0b0a1f]">
+                <img
+                  src={profilepic || "/placeholder.svg"}
+                  alt="Mário Fernandes"
+                  className="h-[380px] w-full object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050816] via-[#050816]/70 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                  <div>
+                    <p className="text-white font-semibold text-lg leading-tight">
+                      Mário Fernandes
+                    </p>
+                    <p className="text-secondary text-xs mt-1">Software Engineer</p>
+                  </div>
+                  <span
+                    className="mb-1 flex h-3 w-3 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]"
+                    title="Disponível para novos projetos"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-          <div className="mt-10 flex flex-wrap gap-5 justify-center">
-            <motion.button
-              className="px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-500 rounded-md shadow-[0_5px_0_0_rgba(0,0,0,0.6)] transition-all duration-100 ease-in-out hover:shadow-[0_3px_0_0_rgba(0,0,0,0.6)] hover:translate-y-[2px] active:translate-y-1 active:shadow-none select-none"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => window.open("https://www.instagram.com/mario_fernandes07?igsh=MWplMTI0anczcHRveQ==", "_blank")}
-            >
-              Instagram
-            </motion.button>
 
-            <motion.button
-              className="px-6 py-3 font-semibold text-white bg-gradient-to-r from-blue-400 to-blue-600 rounded-md shadow-[0_5px_0_0_rgba(0,0,0,0.6)] transition-all duration-100 ease-in-out hover:shadow-[0_3px_0_0_rgba(0,0,0,0.6)] hover:translate-y-[2px] active:translate-y-1 active:shadow-none select-none"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => window.open("https://www.linkedin.com/", "_blank")}
-            >
-              LinkedIn
-            </motion.button>
-
-            <motion.button
-              className="px-6 py-3 font-semibold text-white bg-gradient-to-r from-gray-600 to-gray-800 rounded-md shadow-[0_5px_0_0_rgba(0,0,0,0.6)] transition-all duration-100 ease-in-out hover:shadow-[0_3px_0_0_rgba(0,0,0,0.6)] hover:translate-y-[2px] active:translate-y-1 active:shadow-none select-none"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => window.open("https://github.com/Mario3902", "_blank")}
-            >
-              GitHub
-            </motion.button>
+          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+            {SOCIALS.map((social) => (
+              <motion.button
+                key={social.label}
+                type="button"
+                className={`px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r ${social.gradient} rounded-xl border border-white/10 shadow-[0_5px_0_0_rgba(0,0,0,0.45)] transition-all duration-100 ease-in-out hover:shadow-[0_3px_0_0_rgba(0,0,0,0.45)] hover:translate-y-[2px] active:translate-y-1 active:shadow-none select-none`}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => window.open(social.href, "_blank")}
+              >
+                {social.label}
+              </motion.button>
+            ))}
           </div>
         </motion.div>
 
-        <motion.div variants={fadeIn("left", "spring", 0.5, 0.75)} className="w-full md:w-2/3">
-          <motion.ul
-            variants={fadeIn("", "", 0.1, 1)}
-            className="mt-4 text-secondary text-[17px] max-w-3xl space-y-6 list-none"
-          >
-            <motion.li className="flex items-start" variants={fadeIn("up", "spring", 0.1, 0.75)}>
-              <span className="mr-4 text-2xl flex-shrink-0">👨💻</span>
-              <span>
-                Eu sou um Software Engineer com mais de 3 anos de experiência em desenvolvimento de software e tecnologias de nuvem.
+        <motion.div
+          variants={fadeIn("left", "spring", 0.5, 0.75)}
+          className="w-full flex-1 min-w-0"
+        >
+          <div className="h-full rounded-3xl border border-white/10 bg-tertiary/70 p-6 sm:p-8 shadow-card">
+            <div className="flex flex-wrap gap-2 mb-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Disponível para colaborar
               </span>
-            </motion.li>
-            <motion.li className="flex items-start" variants={fadeIn("up", "spring", 0.2, 0.75)}>
-              <span className="mr-4 text-2xl flex-shrink-0">🎓</span>
-              <span>
-                Estou atualmente Estudando no Instituto de Telecomunicações (Itel).
+              <span className="inline-flex items-center rounded-full border border-[#915eff]/25 bg-[#915eff]/10 px-3 py-1 text-xs font-medium text-[#cbb8ff]">
+                Cloud & Automação
               </span>
-            </motion.li>
-            <motion.li className="flex items-start" variants={fadeIn("up", "spring", 0.3, 0.75)}>
-              <span className="mr-4 text-2xl flex-shrink-0">🛠</span>
-              <span>
-                Estou sempre em busca de construir software confiável e escalável que faça uma diferença.
-              </span>
-            </motion.li>
-            <motion.li className="flex items-start" variants={fadeIn("up", "spring", 0.4, 0.75)}>
-              <span className="mr-4 text-2xl flex-shrink-0">🔧</span>
-              <span>
-                Gosto de automatizar fluxos de trabalho, otimizar sistemas e transformar desafios complexos em resultados reais.
-              </span>
-            </motion.li>
-            <motion.li className="flex items-start" variants={fadeIn("up", "spring", 0.5, 0.75)}>
-              <span className="mr-4 text-2xl flex-shrink-0">💡</span>
-              <span>Sempre curioso e aprendendo constantemente.</span>
-            </motion.li>
-          </motion.ul>
+            </div>
+
+            <p className="text-secondary text-[16px] sm:text-[17px] leading-relaxed">
+              Sou um{" "}
+              <span className="text-white font-semibold">Software Engineer</span>{" "}
+              com mais de 3 anos de experiência em desenvolvimento de software e
+              tecnologias de nuvem. Gosto de transformar problemas complexos em
+              soluções simples, confiáveis e escaláveis.
+            </p>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.title}
+                  className="group rounded-2xl border border-white/10 bg-primary/60 p-4 transition-all duration-300 hover:border-[#915eff]/40 hover:bg-[#100d25]"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl leading-none mt-0.5 transition-transform duration-300 group-hover:scale-110">
+                      {item.icon}
+                    </span>
+                    <div>
+                      <h3 className="text-white text-sm font-semibold">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-secondary text-[13px] leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-5 flex items-center gap-2 text-sm text-secondary">
+              <span aria-hidden="true">💡</span>
+              Sempre curioso e aprendendo constantemente.
+            </p>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/10 bg-tertiary/70 px-3 py-4 text-center"
+              >
+                <p className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-[#915eff] to-[#00bfff] bg-clip-text text-transparent">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-[11px] sm:text-xs text-secondary leading-tight">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </div>

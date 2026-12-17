@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath, URL } from 'node:url'
 import { PDFDocument } from 'pdf-lib'
 
 // https://vitejs.dev/config/
@@ -114,4 +115,9 @@ const resumeDevPlugin = {
 
 export default defineConfig({
   plugins: [react(), resumeDevPlugin],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
 })
