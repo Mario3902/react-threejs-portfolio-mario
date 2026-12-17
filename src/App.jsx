@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { About, Contact, Education, Experience, Extracurricular, Navbar, Tech, Works, StarsCanvas } from './components' // if you want to use skills balls make sure to import tech and do the same for src\components\index.js
 import OrbitHero from './components/ui/orbit-cards-hero'
 import AboutEasterEgg from './components/AboutEasterEgg'
-// import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from '@vercel/analytics/react'
 
 function App() {
   return (
@@ -32,6 +32,7 @@ function App() {
             <StarsCanvas />
           </div>
           <AboutEasterEgg />
+          <Analytics />
         </div>
       </BrowserRouter>
   )
